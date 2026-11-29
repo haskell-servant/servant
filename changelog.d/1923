@@ -4,7 +4,9 @@ issues: #1923
 description: {
   `Content-Type` is a singleton header field, but when a handler added one
   (for example with `addHeader @"Content-Type"`), servant-server still added
-  its own negotiated `Content-Type`, so the response had two. The handler's
-  value now replaces servant's on `Verb`, `Stream`, `ServerSentEvents'`,
-  `UVerb` and `MultiVerb` endpoints.
+  its own negotiated `Content-Type`, so the response had two. Only the
+  `Content-Type` negotiated from the endpoint's type is now sent on `Verb`,
+  `Stream`, `ServerSentEvents'`, `UVerb` and `MultiVerb` endpoints; the one set
+  by the handler is dropped. To use a different content type, change it in
+  the API type.
 }
