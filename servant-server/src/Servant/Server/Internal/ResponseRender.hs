@@ -12,7 +12,7 @@ import Data.Sequence ((<|))
 import qualified Data.Sequence as Seq
 import Data.Typeable
 import qualified Network.HTTP.Media as M
-import Network.HTTP.Types (Status, hContentType)
+import Network.HTTP.Types (Header, Status, hContentType)
 import qualified Network.Wai as Wai
 import Servant.API.ContentTypes
   ( Accept
@@ -99,10 +99,18 @@ instance
   responseRender acc x = addHeaders <$> responseRender @cs @r acc y
     where
       (hs, y) = toHeaders @xs x
+      -- Content-Type is a singleton field: if rendering the body already set
+      -- one (from the content types in the API type), a Content-Type provided
+      -- by the handler is dropped.
       addHeaders r =
-        r
-          { headers = headers r <> Seq.fromList (constructHeaders @hs hs)
-          }
+        let newHeaders = constructHeaders @hs hs
+            hasContentType = any ((== hContentType) . fst) (headers r)
+            keep
+              | hasContentType = (/= hContentType) . fst
+              | otherwise = const True
+         in r
+              { headers = headers r <> Seq.fromList (filter keep newHeaders)
+              }
 
 instance
   ( KnownStatus s
@@ -164,6 +172,17 @@ addContentType = addContentType' (contentType (Proxy @ct))
 
 addContentType' :: M.MediaType -> InternalResponse a -> InternalResponse a
 addContentType' c r = r{headers = (hContentType, M.renderHeader c) <| headers r}
+
+-- | Add a @Content-Type@ header with the given value to a list of response
+-- headers, removing any @Content-Type@ header already in the list.
+--
+-- @Content-Type@ is a singleton field (RFC 9110, section 8.3). The value
+-- negotiated from the content types in the endpoint's type is the one that
+-- is sent; a @Content-Type@ set by the handler (e.g. with
+-- @addHeader \@"Content-Type"@) is dropped. To change the content type, change
+-- it in the API type instead.
+withContentType :: ByteString -> [Header] -> [Header]
+withContentType ct hs = (hContentType, ct) : filter ((/= hContentType) . fst) hs
 
 setEmptyBody :: SomeResponse -> SomeResponse
 setEmptyBody (SomeResponse r) = SomeResponse (go r)
