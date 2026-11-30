@@ -17,7 +17,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
       - name: Check code formatting
         run: |
           nix develop '#haskellFormatter' --command fourmolu --mode=check --check-idempotence servant servant-*
@@ -30,7 +30,7 @@ jobs:
         with:
           fetch-depth: 1
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
       - name: Run hlint check
         run: |
           nix develop '#haskellLinter' --command hlint servant servant-*
