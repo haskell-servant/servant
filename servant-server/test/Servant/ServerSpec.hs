@@ -1034,7 +1034,7 @@ contentTypeHeaderSpec =
       it "keeps only the negotiated Content-Type on Verb endpoints" $ do
         response <- THW.request methodGet "/verb" [] ""
         liftIO $ statusCode (simpleStatus response) `shouldBe` 200
-        liftIO $ contentTypes response `shouldBe` [(hContentType, "application/json;charset=utf-8")]
+        liftIO $ contentTypes response `shouldBe` [(hContentType, "application/json")]
 
       it "keeps only the negotiated Content-Type on Stream endpoints" $ do
         response <- THW.request methodGet "/stream" [] ""
@@ -1044,7 +1044,7 @@ contentTypeHeaderSpec =
       it "keeps only the negotiated Content-Type on UVerb endpoints" $ do
         response <- THW.request methodGet "/uverb" [] ""
         liftIO $ statusCode (simpleStatus response) `shouldBe` 200
-        liftIO $ contentTypes response `shouldBe` [(hContentType, "application/json;charset=utf-8")]
+        liftIO $ contentTypes response `shouldBe` [(hContentType, "application/json")]
 
 -- }}}
 ------------------------------------------------------------------------------
