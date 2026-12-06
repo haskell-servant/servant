@@ -99,18 +99,15 @@ instance
   responseRender acc x = addHeaders <$> responseRender @cs @r acc y
     where
       (hs, y) = toHeaders @xs x
-      -- Content-Type is a singleton field: if rendering the body already set
-      -- one (from the content types in the API type), a Content-Type provided
-      -- by the handler is dropped.
+      -- Content-Type is a singleton field and only the one coming from the API
+      -- type is sent: a Content-Type provided by the handler is always
+      -- dropped, whether or not rendering the body set one.
       addHeaders r =
-        let newHeaders = constructHeaders @hs hs
-            hasContentType = any ((== hContentType) . fst) (headers r)
-            keep
-              | hasContentType = (/= hContentType) . fst
-              | otherwise = const True
-         in r
-              { headers = headers r <> Seq.fromList (filter keep newHeaders)
-              }
+        r
+          { headers =
+              headers r
+                <> Seq.fromList (filter ((/= hContentType) . fst) (constructHeaders @hs hs))
+          }
 
 instance
   ( KnownStatus s

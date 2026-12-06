@@ -114,6 +114,7 @@ import Servant.API
   , (:<|>) (..)
   , (:>)
   )
+import Servant.API.MultiVerb (MultiVerb1, Respond, RespondEmpty, WithHeaders)
 import Servant.API.QueryString (FromDeepQuery (..))
 import Servant.Test.ComprehensiveAPI
 import qualified Servant.Types.SourceT as S
@@ -1018,12 +1019,16 @@ type ContentTypeHeaderApi =
   "verb" :> Get '[JSON] (Headers '[Header "Content-Type" String] String)
     :<|> "stream" :> Stream 'GET 200 NoFraming OctetStream (Headers '[Header "Content-Type" String] (SourceIO BS.ByteString))
     :<|> "uverb" :> UVerb 'GET '[JSON] '[WithStatus 200 (Headers '[Header "Content-Type" String] String)]
+    :<|> "multiverb" :> MultiVerb1 'GET '[JSON] (WithHeaders '[Header "Content-Type" String] (String, String) (Respond 200 "Body" String))
+    :<|> "multiverb-empty" :> MultiVerb1 'GET '[JSON] (WithHeaders '[Header "Content-Type" String] String (RespondEmpty 204 "No body"))
 
 contentTypeHeaderServer :: Server ContentTypeHeaderApi
 contentTypeHeaderServer =
   pure (addHeader "text/x-custom" "hi")
     :<|> pure (addHeader "text/x-custom" (S.source ["bytestring"]))
     :<|> respond (WithStatus @200 (addHeader @"Content-Type" ("text/x-custom" :: String) ("hi" :: String)))
+    :<|> pure ("hi", "text/x-custom")
+    :<|> pure "text/x-custom"
 
 contentTypeHeaderSpec :: Spec
 contentTypeHeaderSpec =
@@ -1045,6 +1050,16 @@ contentTypeHeaderSpec =
         response <- THW.request methodGet "/uverb" [] ""
         liftIO $ statusCode (simpleStatus response) `shouldBe` 200
         liftIO $ contentTypes response `shouldBe` [(hContentType, "application/json")]
+
+      it "keeps only the negotiated Content-Type on MultiVerb endpoints" $ do
+        response <- THW.request methodGet "/multiverb" [] ""
+        liftIO $ statusCode (simpleStatus response) `shouldBe` 200
+        liftIO $ contentTypes response `shouldBe` [(hContentType, "application/json")]
+
+      it "drops the handler's Content-Type on MultiVerb endpoints without a body" $ do
+        response <- THW.request methodGet "/multiverb-empty" [] ""
+        liftIO $ statusCode (simpleStatus response) `shouldBe` 204
+        liftIO $ contentTypes response `shouldBe` []
 
 -- }}}
 ------------------------------------------------------------------------------
