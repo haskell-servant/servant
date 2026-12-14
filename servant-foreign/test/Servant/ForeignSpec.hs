@@ -22,6 +22,7 @@ spec :: Spec
 spec = describe "Servant.Foreign" $ do
   camelCaseSpec
   listFromAPISpec
+  operationIdSpec
 
 camelCaseSpec :: Spec
 camelCaseSpec = describe "camelCase" $ do
@@ -175,3 +176,44 @@ listFromAPISpec = describe "listFromAPI" $ do
         , _reqReturnType = Just "listX of intX"
         , _reqFuncName = FunctionName ["get", "test", "by", "ids"]
         }
+
+type OperationIdApi =
+  "books"
+    :> OperationId "getBookByISBN"
+    :> Capture "isbn" Int
+    :> Get '[JSON] Int
+    :<|> OperationId "outer"
+    :> "nested"
+    :> ( OperationId "inner" :> Get '[JSON] Int
+          :<|> Post '[JSON] NoContent
+       )
+
+operationIdApi :: [Req String]
+operationIdApi = listFromAPI (Proxy :: Proxy LangX) (Proxy :: Proxy String) (Proxy :: Proxy OperationIdApi)
+
+operationIdSpec :: Spec
+operationIdSpec = describe "OperationId" $ do
+  it "uses the operation id as the function name" $ do
+    map _reqFuncName operationIdApi
+      `shouldBe` [ FunctionName ["getBookByISBN"]
+                 , FunctionName ["outer"]
+                 , FunctionName ["outer"]
+                 ]
+
+  it "keeps the rest of the request" $ do
+    let [bookReq, _, postReq] = operationIdApi
+    shouldBe bookReq $
+      defReq
+        { _reqUrl =
+            Url
+              [ Segment $ Static "books"
+              , Segment $ Cap (Arg "isbn" "intX")
+              ]
+              []
+              Nothing
+        , _reqMethod = "GET"
+        , _reqReturnType = Just "intX"
+        , _reqFuncName = FunctionName ["getBookByISBN"]
+        }
+    _reqMethod postReq `shouldBe` "POST"
+    _path (_reqUrl postReq) `shouldBe` [Segment $ Static "nested"]

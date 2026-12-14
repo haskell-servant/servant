@@ -9,6 +9,7 @@ module Servant.Foreign
   , defReq
   , HasForeignType (..)
   , GenerateList (..)
+  , MapReqs (..)
   , HasForeign (..)
   , NoTypes
 
