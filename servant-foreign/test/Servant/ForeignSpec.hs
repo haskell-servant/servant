@@ -184,10 +184,8 @@ type OperationIdApi =
     :> Get '[JSON] Int
     :<|> OperationId "outer"
     :> "nested"
-    :> ( OperationId "inner"
-           :> Get '[JSON] Int
-           :<|> Post '[JSON] NoContent
-       )
+    :> OperationId "inner"
+    :> Post '[JSON] NoContent
 
 operationIdApi :: [Req String]
 operationIdApi = listFromAPI (Proxy :: Proxy LangX) (Proxy :: Proxy String) (Proxy :: Proxy OperationIdApi)
@@ -198,11 +196,10 @@ operationIdSpec = describe "OperationId" $ do
     map _reqFuncName operationIdApi
       `shouldBe` [ FunctionName ["getBookByISBN"]
                  , FunctionName ["outer"]
-                 , FunctionName ["outer"]
                  ]
 
   it "keeps the rest of the request" $ do
-    let [bookReq, _, postReq] = operationIdApi
+    let [bookReq, postReq] = operationIdApi
     shouldBe bookReq $
       defReq
         { _reqUrl =

@@ -561,6 +561,10 @@ instance
 -- | Sets the function name of every endpoint below 'OperationId' to the
 -- operation id, ignoring path segments and the HTTP method.
 --
+-- 'OperationId' should cover a single endpoint. If it covers several, they
+-- all get the same function name, and the generated code will have clashing
+-- definitions.
+--
 -- If 'OperationId' is nested, the outermost one wins.
 instance
   (HasForeign lang ftype api, KnownSymbol operationId, MapReqs ftype (Foreign ftype api))
