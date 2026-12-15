@@ -184,8 +184,9 @@ type OperationIdApi =
     :> Get '[JSON] Int
     :<|> OperationId "outer"
     :> "nested"
-    :> ( OperationId "inner" :> Get '[JSON] Int
-          :<|> Post '[JSON] NoContent
+    :> ( OperationId "inner"
+           :> Get '[JSON] Int
+           :<|> Post '[JSON] NoContent
        )
 
 operationIdApi :: [Req String]

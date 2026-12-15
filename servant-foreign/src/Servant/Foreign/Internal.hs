@@ -619,7 +619,7 @@ instance MapReqs ftype (Req ftype) where
   mapReqs f = f
 
 instance
-  (MapReqs ftype start, MapReqs ftype rest)
+  (MapReqs ftype rest, MapReqs ftype start)
   => MapReqs ftype (start :<|> rest)
   where
   mapReqs f (start :<|> rest) = mapReqs f start :<|> mapReqs f rest
