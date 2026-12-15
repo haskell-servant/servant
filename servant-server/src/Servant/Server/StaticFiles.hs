@@ -75,8 +75,8 @@ serveDirectoryEmbedded files = serveDirectoryWith (embeddedSettings files)
 --   the default settings (e.g. 'defaultFileServerSettings') and wrap its
 --   'ssLookupFile' field to change how some files are served, while
 --   keeping everything else (index files, MIME types, directory listing,
---   ...) as is. For instance, to render @text\/*@ files through a template
---   engine before sending them:
+--   ...) as is. For instance, to render files whose MIME type starts with
+--   @text\/@ through a template engine before sending them:
 --
 --   > import qualified Data.ByteString as BS
 --   > import qualified Data.ByteString.Lazy as LBS
