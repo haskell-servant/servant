@@ -1056,10 +1056,10 @@ contentTypeHeaderSpec =
         liftIO $ statusCode (simpleStatus response) `shouldBe` 200
         liftIO $ contentTypes response `shouldBe` [(hContentType, "application/json")]
 
-      it "drops the handler's Content-Type on MultiVerb endpoints without a body" $ do
+      it "keeps the handler's Content-Type on MultiVerb endpoints without a body" $ do
         response <- THW.request methodGet "/multiverb-empty" [] ""
         liftIO $ statusCode (simpleStatus response) `shouldBe` 204
-        liftIO $ contentTypes response `shouldBe` []
+        liftIO $ contentTypes response `shouldBe` [(hContentType, "text/x-custom")]
 
 -- }}}
 ------------------------------------------------------------------------------

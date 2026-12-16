@@ -8,5 +8,7 @@ description: {
   `Content-Type` negotiated from the endpoint's type is now sent on `Verb`,
   `Stream`, `ServerSentEvents'`, `UVerb` and `MultiVerb` endpoints; the one set
   by the handler is dropped. To use a different content type, change it in
-  the API type.
+  the API type. On `MultiVerb` responses without a body (`RespondEmpty`),
+  where no `Content-Type` is negotiated, the handler's `Content-Type` is still
+  sent, as before.
 }
