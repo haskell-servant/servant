@@ -203,6 +203,18 @@ type MultipleChoicesInt =
          MultipleChoicesIntResponses
          MultipleChoicesIntResult
 
+-- | An endpoint whose response may or may not include the @X-Optional@ header.
+type OptionalHeaderResponses =
+  '[ WithHeaders
+       '[OptHeader (Header "X-Optional" Int)]
+       (Bool, Maybe Int)
+       (Respond 200 "A boolean" Bool)
+   ]
+
+type OptionalHeader =
+  Capture "withHeader" Bool
+    :> MultiVerb 'GET '[JSON] OptionalHeaderResponses (Bool, Maybe Int)
+
 type Api =
   Get '[JSON] Person
     :<|> "get" :> Get '[JSON] Person
@@ -253,6 +265,7 @@ type Api =
     :<|> "captureVerbatim" :> Capture "someString" Verbatim :> Get '[PlainText] Text
     :<|> "host-test" :> Host "servant.example" :> Get '[JSON] Bool
     :<|> PaginatedAPI
+    :<|> "optional-header" :> OptionalHeader
 
 api :: Proxy Api
 api = Proxy
@@ -299,6 +312,7 @@ multiChoicesInt :: Int -> ClientM MultipleChoicesIntResult
 captureVerbatim :: Verbatim -> ClientM Text
 getHost :: ClientM Bool
 getPaginatedPerson :: Maybe (Range 1 100) -> ClientM [Person]
+getOptionalHeader :: Bool -> ClientM (Bool, Maybe Int)
 getRoot
   :<|> getGet
   :<|> getGet307
@@ -329,7 +343,8 @@ getRoot
   :<|> multiChoicesInt
   :<|> captureVerbatim
   :<|> getHost
-  :<|> getPaginatedPerson = client api
+  :<|> getPaginatedPerson
+  :<|> getOptionalHeader = client api
 
 server :: Application
 server =
@@ -410,6 +425,9 @@ server =
         :<|> pure . decodeUtf8 . unVerbatim
         :<|> pure True
         :<|> usersServer
+        :<|> ( \withHeader ->
+                 pure (withHeader, if withHeader then Just 42 else Nothing)
+             )
     )
 
 -- * api for testing failures

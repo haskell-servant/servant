@@ -42,7 +42,7 @@ module Servant.API.MultiVerb
   )
 where
 
-import Control.Applicative (Alternative (..), empty)
+import Control.Applicative (Alternative (..))
 import Control.Monad (MonadPlus (..), ap)
 import Data.ByteString (ByteString)
 import qualified Data.ByteString.Lazy as BSL
@@ -193,8 +193,7 @@ headerName =
     $ symbolVal (Proxy @name)
 
 instance
-  ( FromHttpApiData x
-  , KnownSymbol name
+  ( KnownSymbol name
   , ServantHeader h name x
   , ServantHeaders headers xs
   )
@@ -208,29 +207,43 @@ instance
   extractHeaders headers = do
     let name' = headerName @name
         (headers0, headers1) = Seq.partition (\(h, _) -> h == name') headers
-    x <- case headers0 of
-      Seq.Empty -> empty
-      ((_, h) :<| _) -> either (const empty) pure (parseHeader h)
+    x <- extractHeader @h $ case headers0 of
+      Seq.Empty -> Nothing
+      ((_, h) :<| _) -> Just h
     xs <- extractHeaders @headers headers1
     pure (I x :* xs)
 
 class ServantHeader h (name :: Symbol) x | h -> name x where
   constructHeader :: x -> [HTTP.Header]
 
+  -- | Decode the value of the header from the first occurrence of the header
+  -- in a response, if any. Returns 'Nothing' if decoding fails.
+  extractHeader :: Maybe ByteString -> Maybe x
+
 instance
-  (KnownSymbol name, ToHttpApiData x)
+  (FromHttpApiData x, KnownSymbol name, ToHttpApiData x)
   => ServantHeader (Header' mods name x) name x
   where
   constructHeader x = [(headerName @name, toHeader x)]
+  extractHeader = parseRequiredHeader
 
 instance
-  (KnownSymbol name, ToHttpApiData x)
+  (FromHttpApiData x, KnownSymbol name, ToHttpApiData x)
   => ServantHeader (DescHeader name description x) name x
   where
   constructHeader x = [(headerName @name, toHeader x)]
+  extractHeader = parseRequiredHeader
 
+-- | An absent optional header is decoded as 'Nothing'. A header that is present
+-- but cannot be decoded is still an error.
 instance ServantHeader h name x => ServantHeader (OptHeader h) name (Maybe x) where
   constructHeader = foldMap (constructHeader @h)
+  extractHeader Nothing = Just Nothing
+  extractHeader value = Just <$> extractHeader @h value
+
+parseRequiredHeader :: FromHttpApiData x => Maybe ByteString -> Maybe x
+parseRequiredHeader Nothing = Nothing
+parseRequiredHeader (Just value) = either (const Nothing) Just (parseHeader value)
 
 type instance ResponseType (WithHeaders headers returnType response) = returnType
 type instance ResponseStatus (WithHeaders headers returnType response) = ResponseStatus response
