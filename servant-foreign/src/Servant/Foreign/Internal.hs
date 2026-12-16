@@ -558,17 +558,26 @@ instance
 
   foreignFor lang ftype Proxy = foreignFor lang ftype (Proxy :: Proxy api)
 
+-- | Sets the function name of every endpoint below 'OperationId' to the
+-- operation id, ignoring path segments and the HTTP method.
+--
+-- 'OperationId' should cover a single endpoint. If it covers several, they
+-- all get the same function name, and the generated code will have clashing
+-- definitions.
+--
+-- If 'OperationId' is nested, the outermost one wins.
 instance
-  (HasForeign lang ftype api, KnownSymbol operationId)
+  (HasForeign lang ftype api, KnownSymbol operationId, MapReqs ftype (Foreign ftype api))
   => HasForeign lang ftype (OperationId operationId :> api)
   where
   type Foreign ftype (OperationId operationId :> api) = Foreign ftype api
 
   foreignFor lang ftype Proxy req =
-    foreignFor lang ftype (Proxy :: Proxy api) $
-      req
-        & reqFuncName . _FunctionName .~ [str]
+    mapReqs setName $
+      foreignFor lang ftype (Proxy :: Proxy api) req
     where
+      setName :: Req ftype -> Req ftype
+      setName = reqFuncName .~ FunctionName [str]
       str = pack . symbolVal $ (Proxy :: Proxy operationId)
 
 instance
@@ -601,6 +610,26 @@ instance
   => GenerateList ftype (start :<|> rest)
   where
   generateList (start :<|> rest) = generateList start ++ generateList rest
+
+-- | Utility class used by the 'OperationId' instance to change every 'Req'
+--   that 'foreignFor' builds for an API.
+class MapReqs ftype reqs where
+  mapReqs :: (Req ftype -> Req ftype) -> reqs -> reqs
+
+instance MapReqs ftype EmptyForeignAPI where
+  mapReqs _ = id
+
+instance MapReqs ftype (Req ftype) where
+  mapReqs f = f
+
+instance
+  (MapReqs ftype rest, MapReqs ftype start)
+  => MapReqs ftype (start :<|> rest)
+  where
+  mapReqs f (start :<|> rest) = mapReqs f start :<|> mapReqs f rest
+
+instance MapReqs ftype reqs => MapReqs ftype (HTTP.Method -> reqs) where
+  mapReqs f g = mapReqs f . g
 
 -- | Generate the necessary data for codegen as a list, each 'Req'
 --   describing one endpoint from your API type.
