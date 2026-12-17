@@ -5,10 +5,6 @@
 
 module Servant.Auth.ServerSpec (spec) where
 
-#if !MIN_VERSION_servant_server(0,16,0)
-#define ServerError ServantErr
-#endif
-
 import Control.Lens
 import Control.Monad (forM_)
 import Control.Monad.IO.Class (liftIO)
@@ -97,9 +93,7 @@ import Servant.API.MultiVerb
 import Servant.Auth.Server
 import Servant.Auth.Server.Internal.Cookie (expireTime)
 import Servant.Auth.Server.SetCookieOrphan ()
-#if MIN_VERSION_servant_server(0,15,0)
 import qualified Servant.Types.SourceT as S
-#endif
 import qualified Network.HTTP.Client as HCli
 import System.IO.Unsafe (unsafePerformIO)
 import Web.Cookie (SetCookie, defaultSetCookie, setCookieName, setCookieValue)
@@ -635,9 +629,7 @@ type API auths
        :<|> ReqBody '[JSON] Int :> Post '[JSON] Int
        :<|> "named" :> NamedRoutes DummyRoutes
        :<|> "header" :> Get '[JSON] (Headers '[Header "Blah" Int] Int)
-#if MIN_VERSION_servant_server(0,15,0)
        :<|> "stream" :> StreamGet NoFraming OctetStream (SourceIO BS.ByteString)
-#endif
        :<|> "raw" :> Raw
        :<|> "sse" :> ServerSentEvents 'JsonEvent Int
        :<|> "multiverb" :> MultiVerb 'GET '[JSON] MaybeLength (Maybe Int)
@@ -762,9 +754,7 @@ server ccfg =
           :<|> postInt usr
           :<|> DummyRoutes{dummyInt = getInt usr}
           :<|> getHeaderInt
-#if MIN_VERSION_servant_server(0,15,0)
           :<|> pure (S.source ["bytestring"])
-#endif
           :<|> raw
           :<|> ((\n -> S.source [serverEvent n]) <$> getInt usr)
           :<|> (Just <$> getInt usr)
@@ -825,13 +815,8 @@ server ccfg =
     raw = tagged $ \_req respond ->
             respond $ responseLBS status200 [("hi", "there")] "how are you?"
 
-#if MIN_VERSION_servant_server(0,11,0)
     tagged :: Application -> Tagged Handler Application
     tagged = Tagged
-#else
-    tagged :: Application -> Application
-    tagged = id
-#endif
 {- FOURMOLU_ENABLE -}
 
 -- }}}

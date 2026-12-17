@@ -1,6 +1,6 @@
 cabal-version:       2.2
 name:                servant-swagger
-version:             1.2.3
+version:             1.2.4
 synopsis:            Generate a Swagger/OpenAPI/OAS 2.0 specification for your servant API.
 description:
   Swagger is a project used to describe and document RESTful APIs. The core of the
@@ -76,14 +76,14 @@ library
                      , bytestring                >=0.11 && <0.13
                      , http-media                >=0.8      && <0.9
                      , lens                      >=5.3      && <6
-                     , servant                   >=0.20.3   && <0.21
+                     , servant                   >=0.21.0.0 && <0.22
                      , singleton-bool            >=0.1.8    && <0.2
                      , swagger2                  >=2.9.1    && <2.10
                      , text                      >=1.2.3.0  && <2.2
                      , unordered-containers      >=0.2.21   && <0.3
 
-                     , hspec
-                     , QuickCheck
+                     , hspec                     <2.12
+                     , QuickCheck                <2.20
   default-language:    Haskell2010
 
 test-suite doctests

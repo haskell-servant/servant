@@ -1,0 +1,7 @@
+synopsis: Document how to serve a WAI `Application` with `Raw` using `Tagged`
+packages: servant
+prs: #1832 #1845
+description: {
+The Haddock of `Servant.API.Raw` now has an example that serves a WAI
+`Application` for a `Raw` endpoint by wrapping it in `Tagged`.
+}

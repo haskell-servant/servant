@@ -1,0 +1,22 @@
+synopsis: The `JSON` content type no longer has a `charset=utf-8` parameter
+packages: servant servant-server servant-client-core
+prs: #1881
+significance: significant
+description: {
+RFC 7159 defines no `charset` parameter for `application/json`, so the
+`Accept JSON` instance now has only `application/json` as its content type,
+instead of `application/json;charset=utf-8` first and `application/json` second.
+
+- Servers send `Content-Type: application/json` for JSON responses.
+- Clients send `Accept: application/json`.
+- Request bodies with `Content-Type: application/json;charset=utf-8` are still
+  accepted.
+- A request whose `Accept` header lists only
+  `application/json;charset=utf-8` no longer matches a JSON endpoint, and gets
+  406 Not Acceptable. `Accept: application/json` and `*/*` work as before.
+- The content types shown by `servant-docs`, `servant-swagger` and
+  `servant-openapi3` change in the same way.
+
+If you need the old behaviour, define your own content type with an `Accept`
+instance that lists both media types.
+}

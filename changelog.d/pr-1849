@@ -1,5 +1,6 @@
-synopsys: Cookbook recipe on serving infinite HTTP streams
-prs: 1849
+synopsis: Cookbook recipe on serving infinite HTTP streams
+packages: servant
+prs: #1849
 description: {
 Servant provides facilities to work with streams of data. In this cookbook, we will be concerned
 with serving infinite HTTP streams.

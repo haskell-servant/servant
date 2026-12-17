@@ -1,4 +1,6 @@
 synopsis: Document `DescHeader` and `OptHeader` in the MultiVerb cookbook
+packages: servant
+prs: #1935
 issues: #1853
 
 description: {

@@ -1,4 +1,4 @@
-synopsis: Export `Servant.Links.addSegment` authentication primitives from `servant`
+synopsis: Export `addSegment` and `Escaped` from `Servant.Links`
 packages: servant
 prs: #1895
 issues: #1887
