@@ -1,7 +1,19 @@
-synopsis: Make Optional ReqBody wrap its type into Maybe
-packages: servant
+synopsis: `ReqBody'` handlers now get `Maybe a` for `Optional` bodies and `Either Text a` for `Lenient` ones
+packages: servant-server
 prs: #1816
 issues: #1346
 description: {
-  Make Optional ReqBody wrap its type into Maybe
+The handler argument of a `ReqBody' mods ctypes a` endpoint is now
+`RequestArgument mods a`, like the arguments of `QueryParam'` and `Header'`.
+Before, `Optional` was ignored: the handler always got an `a`, and an empty
+request was rejected.
+
+- An `Optional` request body is passed as `Maybe a`. A request with no body and
+  no `Content-Type` header gives `Nothing`, instead of failing with 415.
+- A `Lenient` request body is passed as `Either Text a`, not `Either String a`.
+- `Optional` and `Lenient` together give `Maybe (Either Text a)`.
+
+This breaks handlers of `ReqBody'` endpoints that use `Optional` or `Lenient`.
+To migrate, change the argument type, and use `Data.Text.unpack` on a lenient
+parse error if you need a `String`.
 }

@@ -8,4 +8,4 @@
 organization: haskell-servant
 repository: servant
 required-fields: synopsis prs
-packages: servant servant-server servant-client-core servant-client servant-quickcheck servant
+packages: servant servant-server servant-client-core servant-client servant-client-ghcjs servant-http-streams servant-docs servant-foreign servant-conduit servant-machines servant-pipes servant-quickcheck servant-swagger servant-openapi3 servant-auth servant-auth-server servant-auth-client servant-auth-docs servant-auth-swagger

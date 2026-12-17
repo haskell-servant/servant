@@ -13,8 +13,8 @@ executable cookbook-using-free-client
   main-is:             UsingFreeClient.lhs
   build-depends:       base >= 4.16 && <5
                      , free
-                     , servant >= 0.20 && <0.21
-                     , servant-client >= 0.20 && <0.21
+                     , servant >= 0.20 && <0.22
+                     , servant-client >= 0.20 && <0.22
                      , http-client
                      , servant-client-core >= 0.20 && <0.22
                      , base-compat

@@ -113,7 +113,7 @@ library
     , text              >=1.2.3.0  && <2.2
 
   -- Servant dependencies
-  build-depends:   servant >=0.20.4
+  build-depends:   servant >=0.21.0.0 && <0.22
 
   -- Other dependencies: Lower bound around what is in the latest Stackage LTS.
   -- Here can be exceptions if we really need features from the newer versions.
@@ -156,6 +156,6 @@ test-suite spec
   build-depends:
     , deepseq     >=1.4.6.1  && <1.6
     , hspec       >=2.11     && <2.12
-    , QuickCheck  >=2.18     && <2.19
+    , QuickCheck  >=2.18     && <2.20
 
   build-tool-depends: hspec-discover:hspec-discover >=2.11  && <2.12

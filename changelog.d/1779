@@ -1,5 +1,5 @@
 synopsis: Make client query-string encoding explicit with `PartialEscapeQuery`
-packages: servant, servant-client-core, servant-client, servant-client-ghcjs, servant-http-streams, servant-server
+packages: servant servant-client-core servant-client servant-client-ghcjs servant-http-streams servant-server
 prs: #1901
 issues: #1779 #1626 #1100
 significance: significant

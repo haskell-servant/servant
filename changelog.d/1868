@@ -1,4 +1,6 @@
 synopsis: Document how to preprocess static files served with `serveDirectoryWith`
+packages: servant-server
+prs: #1938
 issues: #1868
 
 description: {
