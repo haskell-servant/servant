@@ -5,7 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [PVP Versioning](https://pvp.haskell.org/).
 
-## [Unreleased]
+## [0.4.11.0] - Unreleased
+
+- Require servant 0.21.
+- Support GHC 9.14.
 
 ## [0.4.10.0] - 2026-06-20
 

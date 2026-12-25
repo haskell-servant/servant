@@ -1,0 +1,3 @@
+synopsis: `servant-openapi3` no longer depends on `servant-server`
+packages: servant-openapi3
+prs: #1917

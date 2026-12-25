@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 {-# LANGUAGE DataKinds #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE TypeOperators #-}
@@ -17,16 +16,9 @@ import Servant.Links (HasLink (..))
 data Auth (auths :: [Type]) val
 
 -- | A @HasLink@ instance for @Auth@
-instance HasLink sub => HasLink (Auth (tag :: [Type]) value :> sub)
-#if MIN_VERSION_servant(0,14,0)
-  where
-    type MkLink (Auth (tag :: [Type]) value :> sub) a = MkLink sub a
-    toLink toA _ = toLink toA (Proxy :: Proxy sub)
-#else
-  where
-    type MkLink (Auth (tag :: [Type]) value :> sub) = MkLink sub
-    toLink _ = toLink (Proxy :: Proxy sub)
-#endif
+instance HasLink sub => HasLink (Auth (tag :: [Type]) value :> sub) where
+  type MkLink (Auth (tag :: [Type]) value :> sub) a = MkLink sub a
+  toLink toA _ = toLink toA (Proxy :: Proxy sub)
 
 -- ** Combinators
 

@@ -1,0 +1,13 @@
+synopsis: Support GHC 9.14 and newer dependencies, and raise lower bounds
+packages: servant servant-server servant-client-core servant-client servant-http-streams servant-docs servant-foreign servant-quickcheck servant-openapi3
+prs: #1865 #1876 #1880 #1886
+description: {
+- Build with GHC 9.14.
+- Allow `aeson-2.3`, `http-api-data-0.7`, `base-compat-0.15`,
+  `wai-app-static-3.2` and `hspec-wai-0.12`.
+- Raise the lower bounds of many dependencies, and remove unused ones.
+- The `servant` and `servant-quickcheck` libraries now require
+  `QuickCheck-2.18` or `QuickCheck-2.19`; their last releases allowed versions
+  back to 2.12.6.1 and 2.7. `servant-openapi3` allows `QuickCheck-2.19` too.
+  The other packages use QuickCheck only in their test suites.
+}

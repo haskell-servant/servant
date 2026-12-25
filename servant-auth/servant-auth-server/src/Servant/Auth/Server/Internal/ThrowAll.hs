@@ -1,11 +1,6 @@
-{-# LANGUAGE CPP #-}
 {-# LANGUAGE UndecidableInstances #-}
 
 module Servant.Auth.Server.Internal.ThrowAll where
-
-#if !MIN_VERSION_servant_server(0,16,0)
-#define ServerError ServantErr
-#endif
 
 import Control.Monad.Error.Class
 import qualified Data.ByteString.Char8 as BS
