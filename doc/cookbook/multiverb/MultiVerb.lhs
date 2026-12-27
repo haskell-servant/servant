@@ -302,12 +302,9 @@ to add cookies only to the responses that need them.
 
 ### Things to keep in mind
 
-* `OptHeader` only makes a header optional when *sending* a response.
-  When a response is decoded by `servant-client`, every header listed in
-  `WithHeaders` is looked up, and decoding fails if it is missing, even if it is
-  wrapped in `OptHeader`. If your clients must handle responses where the header
-  may be absent, prefer separate responses (for instance, one with the header and
-  one without) over `OptHeader`.
+* When a response is decoded by `servant-client`, a missing `OptHeader` header
+  is decoded as `Nothing`. However, if the header is present but its value
+  cannot be parsed, decoding fails, just like with a required header.
 * When the same header name appears several times in a response, only the first
   occurrence is used when decoding it.
 * At the moment, `servant-openapi3` only supports the plain `Header` combinator in

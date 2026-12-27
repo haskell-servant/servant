@@ -220,6 +220,13 @@ successSpec = beforeAll (startWaiApp server) $ afterAll endWaiApp $ do
         Left clientError -> fail $ show clientError
         Right response -> matchUnion response `shouldBe` Just (WithStatus @201 carol)
 
+  context "Servant.API.MultiVerb with an OptHeader" $ do
+    it "decodes a present header as Just" $ \(_, baseUrl) ->
+      left show <$> runClient (getOptionalHeader True) baseUrl `shouldReturn` Right (True, Just 42)
+
+    it "decodes a missing header as Nothing" $ \(_, baseUrl) ->
+      left show <$> runClient (getOptionalHeader False) baseUrl `shouldReturn` Right (False, Nothing)
+
   it "encodes URL pieces following ToHttpApiData instance" $ \(_, baseUrl) -> do
     let textOrig = "*"
     eitherResponse <- runClient (captureVerbatim $ Verbatim $ encodeUtf8 textOrig) baseUrl

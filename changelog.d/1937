@@ -1,0 +1,9 @@
+synopsis: Decode missing `OptHeader` headers as `Nothing` in `servant-client`
+packages: servant, servant-client-core
+issues: #1937
+
+description: {
+When `servant-client` decodes a `MultiVerb` response, a header wrapped in `OptHeader` that is absent from the response is now decoded as `Nothing` instead of making decoding fail. A header that is present but cannot be parsed still causes a decoding error.
+
+To support this, the `ServantHeader` class has a new method, `extractHeader`, and the `ServantHeader` instances for `Header'` and `DescHeader` now require `FromHttpApiData` for the header type. Custom `ServantHeader` instances need to define `extractHeader`.
+}
