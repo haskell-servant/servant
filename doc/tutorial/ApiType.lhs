@@ -127,6 +127,10 @@ type UserAPI4 = "users" :> Get '[JSON] [User]
            :<|> "admins" :> Get '[JSON] [User]
 ```
 
+*Note*: `servant-server` also answers `HEAD` requests on every `GET` endpoint,
+including `StreamGet` ones. The handler runs as it would for `GET`, but the
+body is not sent.
+
 ### `StreamGet` and `StreamPost`
 
 *Note*: Streaming has changed considerably in `servant-0.15`.
