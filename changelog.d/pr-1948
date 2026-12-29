@@ -1,0 +1,4 @@
+synopsis: Document that `GET` endpoints also answer `HEAD` requests
+packages: servant-server
+prs: #1948
+issues: #1885
