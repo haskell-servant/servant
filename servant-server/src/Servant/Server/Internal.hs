@@ -423,6 +423,8 @@ noContentRouter method status action = leafRouter route'
         $ \_output ->
           Route $ responseLBS status [] ""
 
+-- | When @method@ is @GET@, @HEAD@ requests are answered too. The handler runs
+-- as it would for @GET@, but the response body is empty.
 instance
   {-# OVERLAPPABLE #-}
   ( AllCTRender ctypes a
@@ -467,6 +469,9 @@ instance
     where
       method = reflectMethod (Proxy :: Proxy method)
 
+-- | When @method@ is @GET@, @HEAD@ requests are answered too. The handler runs
+-- as it would for @GET@, and leaving out the body is up to the web server
+-- (Warp does that).
 instance
   {-# OVERLAPPABLE #-}
   ( FramingRender framing
