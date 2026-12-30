@@ -1,4 +1,6 @@
 synopsis: Show how to derive JWT clients in the JWT and basic auth cookbook
+packages: servant
+prs: #1939
 issues: #1873
 
 description: {

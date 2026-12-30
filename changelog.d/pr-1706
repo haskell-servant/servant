@@ -1,0 +1,7 @@
+synopsis: Export the `renderCurlBasePath` lens from `Servant.Docs`
+packages: servant-docs
+prs: #1706
+description: {
+This export was merged before servant 0.20.3.0 and is listed in that
+changelog, but it was not in servant-docs 0.13.1.
+}

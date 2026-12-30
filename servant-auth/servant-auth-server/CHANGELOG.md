@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [PVP Versioning](https://pvp.haskell.org/).
 
+## [0.4.11.0] - Unreleased
+
+- Support `MultiVerb` endpoints behind `Auth`: each of their responses gets an optional `Set-Cookie` header. [#1922](https://github.com/haskell-servant/servant/pull/1922)
+- `ServerSentEvents'` endpoints behind `Auth` set cookies, as `Stream` endpoints do. [#1934](https://github.com/haskell-servant/servant/pull/1934)
+- Require servant 0.21 and servant-server 0.21.
+- Support GHC 9.14.
+
 ## [0.4.10.0] - 2026-06-20
 
 - Support for 'ram' dependency. [#1888](https://github.com/haskell-servant/servant/pull/1888)

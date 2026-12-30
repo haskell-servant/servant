@@ -1,0 +1,8 @@
+synopsis: Cookbook recipe on exposing Prometheus counters
+packages: servant
+prs: #1730
+description: {
+The new "Expose Prometheus metrics" cookbook writes a Servant endpoint that
+serves counters from `prometheus-client` in the Prometheus text format, and
+adds a CORS header to it.
+}

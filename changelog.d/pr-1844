@@ -1,7 +1,14 @@
 synopsis: Add support for `OperationId`
-packages: servant, servant-client, servant-docs, servant-server, servant-swagger
+packages: servant servant-client-core servant-client servant-docs servant-foreign servant-server
 prs: #1844
-issues: N/A
 description: {
-  Add `OperationId`, which can direct code and docs generation.
+Add the `OperationId` combinator, which names an endpoint for code and docs
+generation. Servers, clients and links ignore it. `servant-docs` adds an
+`OperationId: <name>` note to the endpoint. `servant-foreign` uses the name as
+the endpoint's function name, instead of building one from the path and HTTP
+method; if `OperationId` is nested, the outermost one wins. `OperationId` should
+cover a single endpoint: if it covers several, they all get the same function
+name. The new `MapReqs` class in `servant-foreign` supports this.
+`servant-swagger` (since 1.2.4) and `servant-openapi3` (since 2.2.0.0) set the
+`operationId` of the operation.
 }

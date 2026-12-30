@@ -1,4 +1,10 @@
 releases:
+  - version: "0.1.2.0"
+    changes:
+      - description: "Require servant, servant-server and servant-client 0.21, and QuickCheck 2.18 or 2.19"
+      - description: "Support GHC 9.12 and 9.14, and drop GHC 9.0 and older (#1810, #1778)"
+      - description: "Use data-default instead of data-default-class (#1796)"
+      - description: "Allow aeson 2.3, raise the lower bounds of dependencies and remove unused ones (#1886, #1876)"
   - version: "0.1.1.0"
     changes:
       - description: "Add missing LICENSE file to servant-quickcheck"

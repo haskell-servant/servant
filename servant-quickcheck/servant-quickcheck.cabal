@@ -1,6 +1,6 @@
 cabal-version:      3.4
 name:               servant-quickcheck
-version:            0.1.1.0
+version:            0.1.2.0
 synopsis:           QuickCheck entire APIs
 description:
   This packages provides QuickCheck properties that are tested across an entire API.
@@ -46,10 +46,10 @@ library
     , http-media             >=0.8    && <0.9
     , http-types             >=0.12.4 && <0.13
     , pretty                 >=1.1    && <1.2
-    , QuickCheck             >=2.18   && <2.19
-    , servant                >=0.20.2 && <0.21
-    , servant-client         >=0.20.2 && <0.21
-    , servant-server         >=0.20.2 && <0.22
+    , QuickCheck             >=2.18   && <2.20
+    , servant                >=0.21.0.0 && <0.22
+    , servant-client         >=0.21.0.0 && <0.22
+    , servant-server         >=0.21.0.0 && <0.22
     , split                  >=0.2    && <0.3
     , text                   >=1.2    && <2.2
     , time                   >=1.11   && <1.16

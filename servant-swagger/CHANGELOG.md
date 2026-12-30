@@ -1,3 +1,15 @@
+1.2.4
+-----
+
+- Require servant 0.21.
+- The `HasSwagger` instance for `OperationId`, which sets the `operationId`
+  of the operation, is now always available. In 1.2.3 it needed servant 0.20.4,
+  which was never released. [#1844](https://github.com/haskell-servant/servant/pull/1844)
+- servant 0.21 no longer adds `charset=utf-8` to the JSON media type, so the
+  generated documents use `application/json`. [#1881](https://github.com/haskell-servant/servant/pull/1881)
+- Support GHC 9.14, and allow `base-compat-0.15`.
+- Raise the lower bounds of dependencies. [#1876](https://github.com/haskell-servant/servant/pull/1876)
+
 1.2.3
 -----
 

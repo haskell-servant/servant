@@ -1,0 +1,11 @@
+synopsis: Fix `NoContent` handling in `UVerb` and `Headers` responses
+packages: servant-openapi3
+prs: #1918
+description: {
+- The `HasOpenApi` instance that recurses through `UVerb` responses no longer
+  demands `ToSchema NoContent`.
+- `instance ToSchema (WithStatus s a)` has been removed, as the `WithStatus` is
+  now unwrapped when recursing into a `Verb`.
+- `NoContent` no longer counts as a body type when it appears in
+  `Headers hdrs NoContent`.
+}

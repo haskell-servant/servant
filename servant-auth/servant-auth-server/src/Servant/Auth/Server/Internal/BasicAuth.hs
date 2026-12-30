@@ -1,10 +1,4 @@
-{-# LANGUAGE CPP #-}
-
 module Servant.Auth.Server.Internal.BasicAuth where
-
-#if !MIN_VERSION_servant_server(0,16,0)
-#define ServerError ServantErr
-#endif
 
 import qualified Data.ByteString as BS
 import Servant (BasicAuthData (..), ServerError (..), err401)

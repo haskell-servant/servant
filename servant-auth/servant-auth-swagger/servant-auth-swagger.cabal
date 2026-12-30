@@ -1,6 +1,6 @@
 cabal-version:  2.2
 name:           servant-auth-swagger
-version:        0.2.11.0
+version:        0.2.12.0
 synopsis:       servant-swagger/servant-auth compatibility
 description:    This package provides instances that allow generating swagger2 schemas from
                 <https://hackage.haskell.org/package/servant servant>
@@ -18,7 +18,7 @@ license:        BSD-3-Clause
 license-file:   LICENSE
 tested-with:    GHC ==9.2.8 || ==9.4.8 || ==9.6.6 || ==9.8.4 || ==9.10.1 || ==9.12.1 || ==9.14.1
 build-type:     Simple
-extra-source-files:
+extra-doc-files:
     CHANGELOG.md
 
 source-repository head
@@ -33,10 +33,10 @@ library
   build-depends:
       base            >= 4.16.4.0 && < 4.23
     , text            >= 1.2.3.0 && < 2.2
-    , servant-swagger >= 1.2.1   && < 2
+    , servant-swagger >= 1.2.4   && < 2
     , swagger2        >= 2.2.2   && < 3
-    , servant         >= 0.20.2  && < 0.21
-    , servant-auth    >= 0.4.2.0 && < 0.5
+    , servant         >= 0.21.0.0 && < 0.22
+    , servant-auth    >= 0.4.11.0 && < 0.5
     , lens            >= 5.3     && < 5.4
   exposed-modules:
       Servant.Auth.Swagger
@@ -64,7 +64,7 @@ test-suite spec
   build-depends:
       servant-auth-swagger
     , hspec      >= 2.11   && < 2.12
-    , QuickCheck >= 2.18   && < 2.19
+    , QuickCheck >= 2.18   && < 2.20
   other-modules:
       Servant.Auth.SwaggerSpec
   default-language: Haskell2010

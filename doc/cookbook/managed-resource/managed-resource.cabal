@@ -14,8 +14,8 @@ executable cookbook-managed-resource
   build-depends:       base == 4.*
                      , text >= 1.2
                      , aeson >= 2.2
-                     , servant >= 0.20 && <0.21
-                     , servant-client >= 0.20 && <0.21
+                     , servant >= 0.20 && <0.22
+                     , servant-client >= 0.20 && <0.22
                      , servant-server >= 0.20 && <0.22
                      , warp >= 3.4.9
                      , wai >= 3.2

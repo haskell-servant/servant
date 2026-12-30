@@ -1,4 +1,3 @@
-{-# LANGUAGE CPP #-}
 {-# LANGUAGE PolyKinds #-}
 {-# LANGUAGE TupleSections #-}
 {-# LANGUAGE TypeApplications #-}
@@ -43,32 +42,27 @@ type family AddSetCookieApiVerb a where
   AddSetCookieApiVerb (Headers ls a) = Headers (Header "Set-Cookie" SetCookie ': ls) a
   AddSetCookieApiVerb a = Headers '[Header "Set-Cookie" SetCookie] a
 
-#if MIN_VERSION_servant_server(0,18,1)
 type family MapAddSetCookieApiVerb (as :: [Type]) where
   MapAddSetCookieApiVerb '[] = '[]
   MapAddSetCookieApiVerb (a ': as) = (AddSetCookieApiVerb a ': MapAddSetCookieApiVerb as)
-#endif
 
 type family AddSetCookieApi a :: Type
 
 type instance AddSetCookieApi (a :> b) = a :> AddSetCookieApi b
 
 type instance AddSetCookieApi (a :<|> b) = AddSetCookieApi a :<|> AddSetCookieApi b
-#if MIN_VERSION_servant_server(0,19,0)
 type instance AddSetCookieApi (NamedRoutes api) = AddSetCookieApi (ToServantApi api)
-#endif
 type instance
   AddSetCookieApi (Verb method stat ctyps a) =
     Verb method stat ctyps (AddSetCookieApiVerb a)
-#if MIN_VERSION_servant_server(0,18,1)
-type instance AddSetCookieApi (UVerb method ctyps as)
-  = UVerb method ctyps (MapAddSetCookieApiVerb as)
-#endif
+type instance
+  AddSetCookieApi (UVerb method ctyps as) =
+    UVerb method ctyps (MapAddSetCookieApiVerb as)
 type instance AddSetCookieApi Raw = Raw
-#if MIN_VERSION_servant_server(0,15,0)
-type instance AddSetCookieApi (Stream method stat framing ctyps a)
-  = Stream method stat framing ctyps (AddSetCookieApiVerb a)
-#endif
+type instance
+  AddSetCookieApi (Stream method stat framing ctyps a) =
+    Stream method stat framing ctyps (AddSetCookieApiVerb a)
+
 -- | A server-sent events endpoint sets cookies on its response headers, as a
 -- 'Stream' endpoint does.
 type instance

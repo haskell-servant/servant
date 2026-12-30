@@ -1,5 +1,5 @@
 synopsis: Re-export client authentication primitives from `servant-client`
-packages: servant-client-core, servant-client
+packages: servant-client-core servant-client
 prs: #1835
 issues: #1834
 description: {

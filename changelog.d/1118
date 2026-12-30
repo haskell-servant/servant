@@ -1,5 +1,6 @@
 synopsis: Lenient `Capture'` now passes `Either Text` to the handler, like the other lenient combinators
 packages: servant-server
+prs: #1936
 issues: #1118
 
 description: {

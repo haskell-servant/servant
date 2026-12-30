@@ -1,5 +1,3 @@
-{-# LANGUAGE CPP #-}
-
 module Servant.Auth.ClientSpec (spec) where
 
 import Crypto.JOSE (JWK, KeyMaterialGenParam (OctGenParam), genJWK)
@@ -11,38 +9,12 @@ import Network.HTTP.Client (Manager, defaultManagerSettings, newManager)
 import Network.HTTP.Types (status401)
 import Network.Wai.Handler.Warp (testWithApplication)
 import Servant
-import Servant.Client
-  ( BaseUrl (..)
-  , ClientError (FailureResponse)
-  , Scheme (Http)
-  , client
-  )
-#if MIN_VERSION_servant_client(0,16,0)
-import Servant.Client (ResponseF (..))
-#elif MIN_VERSION_servant_client(0,13,0)
-import Servant.Client (GenResponse (..))
-#elif MIN_VERSION_servant_client(0,12,0)
-import Servant.Client (Response (..))
-#endif
-
+import Servant.Auth.Server
+import Servant.Auth.Server.SetCookieOrphan ()
+import Servant.Client (BaseUrl (..), ClientError (FailureResponse), ResponseF (..), Scheme (Http), client, mkClientEnv, runClientM)
 import System.IO.Unsafe (unsafePerformIO)
 import Test.Hspec
 import Test.QuickCheck
-
-#if MIN_VERSION_servant_client(0,13,0)
-import Servant.Client (mkClientEnv, runClientM)
-#elif MIN_VERSION_servant_client(0,9,0)
-import Servant.Client (ClientEnv (..), runClientM)
-#else
-import Control.Monad.Trans.Except (runExceptT)
-#endif
-
-#if !MIN_VERSION_servant_server(0,16,0)
-#define ClientError ServantError
-#endif
-
-import Servant.Auth.Server
-import Servant.Auth.Server.SetCookieOrphan ()
 
 import Servant.Auth.Client
 
@@ -71,30 +43,14 @@ hasClientSpec = describe "HasClient" $ aroundAll (testWithApplication $ pure app
     v <- getIntClient tok mgr (BaseUrl Http "localhost" port "")
     v `shouldBe` Right (length $ name user)
 
-{- FOURMOLU_DISABLE -}
   it "fails when token is expired" $ \port -> property $ \user -> do
     tok <- mkTok user (Just past)
-#if MIN_VERSION_servant_client(0,16,0)
-    Left (FailureResponse _ (Response stat _ _ _))
-#elif MIN_VERSION_servant_client(0,12,0)
-    Left (FailureResponse (Response stat _ _ _))
-#elif MIN_VERSION_servant_client(0,11,0)
-    Left (FailureResponse _ stat _ _)
-#else
-    Left (FailureResponse stat _ _)
-#endif
-      <- getIntClient tok mgr (BaseUrl Http "localhost" port "")
+    Left (FailureResponse _ (Response stat _ _ _)) <-
+      getIntClient tok mgr (BaseUrl Http "localhost" port "")
     stat `shouldBe` status401
-{- FOURMOLU_ENABLE -}
 
 getIntClient :: Token -> Manager -> BaseUrl -> IO (Either ClientError Int)
-#if MIN_VERSION_servant(0,13,0)
 getIntClient tok m burl = runClientM (client api tok) (mkClientEnv m burl)
-#elif MIN_VERSION_servant(0,9,0)
-getIntClient tok m burl = runClientM (client api tok) (ClientEnv m burl)
-#else
-getIntClient tok m burl = runExceptT $ client api tok m burl
-#endif
 
 -- }}}
 ------------------------------------------------------------------------------

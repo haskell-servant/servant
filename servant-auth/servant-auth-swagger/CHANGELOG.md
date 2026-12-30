@@ -5,7 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [PVP Versioning](https://pvp.haskell.org/).
 
-## [Unreleased]
+## [0.2.12.0] - Unreleased
+
+- Require servant 0.21, servant-swagger 1.2.4 and servant-auth 0.4.11.0.
+- Support GHC 9.12 and 9.14, and drop GHC 9.0 and older. [#1810](https://github.com/haskell-servant/servant/pull/1810) [#1778](https://github.com/haskell-servant/servant/pull/1778)
+- Raise the lower bounds of dependencies. [#1876](https://github.com/haskell-servant/servant/pull/1876)
 
 ## [0.2.11.0] - 2024-08-28
 
